@@ -1,0 +1,30 @@
+package pkgHibernateProgram;
+
+import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+
+public class SelectAllRows {
+	public static void main(String[] args) {
+		//Configuration
+		Configuration cfg = new Configuration();
+		cfg.addAnnotatedClass(ProductDetails.class);
+		cfg.configure("hibernate.cfg.xml");
+		System.out.println("Configuration Loaded");
+		
+		//SessionFactory and Session
+		SessionFactory sf = cfg.buildSessionFactory();
+		Session ssn = sf.openSession();
+		Transaction tx = ssn.beginTransaction();
+		List<ProductDetails > p1 = ssn.createSelectionQuery("From ProductDetails", ProductDetails.class).getResultList();
+		for(ProductDetails pd : p1) {
+			System.out.println(pd.getId() + " " + pd.getProductName() + " "  + pd.getPrice() + " " + pd.getCategory() + " " + pd.getBrand() + " " + pd.getStock() + " " + pd.getWarranty());
+		}
+		tx.commit();
+		
+	}
+
+}
